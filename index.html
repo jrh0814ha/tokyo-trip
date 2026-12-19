@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>TOKYO QUEST｜2026/01 東京像素 RPG 之旅</title>
+<meta name="claude:search" content="A pixel-art side-scrolling RPG that turns a seven-day Tokyo trip into 50 stages. Press the left and right arrow keys or swipe to walk a two-person party from stop to stop, read each stage card, read each stage story with pixel-art photos and collect coins. Looks like a retro 16-bit adventure game, also known as a trip diary or travel map game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="hud">
+    <div class="hud-row">
+      <div class="logo">TOKYO QUEST</div>
+      <div class="stats">
+        <span class="stat" title="已通關"><b id="st-stage">0/50</b></span>
+        <button id="snd" class="pxbtn mini" aria-label="音效開關">♪</button>
+      </div>
+    </div>
+    <nav id="worlds" aria-label="世界選單"></nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="cv" aria-label="像素地圖：左右鍵或滑動移動角色"></canvas>
+    <div id="banner" aria-live="polite"></div>
+  </main>
+
+  <section id="dialog" aria-live="polite">
+    <div class="dlg-body" id="dlg-body"></div>
+    <div class="dlg-foot">
+      <button id="prev" class="pxbtn">◀ 上一關</button>
+      <span id="dlg-hint">← → 或滑動</span>
+      <button id="next" class="pxbtn">下一關 ▶</button>
+    </div>
+  </section>
+
+  <div id="lightbox" class="lightbox" hidden><img id="lb-img" alt="像素照片放大"><p>點一下關閉</p></div>
+
+  <div id="letter" class="letter" hidden role="dialog" aria-modal="true" aria-label="給亞亞的信">
+    <img id="env-big" class="env-big" alt="">
+    <article id="paper" class="paper" tabindex="-1">
+      <h3>TO 亞亞：</h3>
+      <div id="letter-body" class="lbody"></div>
+      <p id="letter-sign" class="lsign"></p>
+      <button id="letter-close" class="pxbtn" type="button">收起信件</button>
+    </article>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="heroes"><img id="hero-a" alt="我"><img id="hero-b" alt="雋亞"></div>
+    <h1 class="logo-big">TOKYO<br>QUEST</h1>
+    <p class="sub" id="title-sub"></p>
+    <p class="meta" id="title-meta"></p>
+    <button id="start" class="pxbtn big blink">▶ START</button>
+    <p class="hint">先點一下畫面，再按 → 方向鍵；手機請向左滑動</p>
+  </div>
+
+  <div id="clear" class="overlay hidden">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <h2 class="clear-h">GAME CLEAR!</h2>
+    <p class="sub">平安到家，七天東京冒險完成</p>
+    <p class="clear-date">2026.01.20 → 01.26</p>
+    <div class="polas" id="polas"></div>
+    <button id="mail" class="mail" type="button" aria-label="打開信件" hidden><img id="mail-img" alt=""><span>有一封信飛來了，點開看看</span></button>
+    <div class="btnrow">
+      <button id="back-last" class="pxbtn">◀ 回最後一關</button>
+      <button id="again" class="pxbtn">↻ 再玩一次</button>
+    </div>
+  </div>
+
+</div>
+<script src="data.js"></script>
+<script src="story.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
